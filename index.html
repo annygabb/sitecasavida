@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Vida — Cuidado para mente e corpo | Silvânia, GO</title>
+<meta name="description" content="Casa Vida: atendimento psicológico e físico humanizado, presencial e online, em Silvânia - GO. Agende sua consulta pelo WhatsApp.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+/* ===========================================================
+   CASA VIDA — Design tokens
+   =========================================================== */
+:root {
+  /* Cores */
+  --sage: #6E8F74;
+  --cream: #F8F3EB;
+  --moss: #4F6B58;
+  --white: #FFFFFF;
+  --text: #3A3A3A;
+  --cta: #56705D;
+  --cta-hover: #435A49;
+  --sage-tint: #EDF4EE;
+  --footer-bg: #2F4235;
+
+  /* Tipografia */
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "Manrope", sans-serif;
+
+  /* Layout */
+  --container: 1180px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 18px 40px -22px rgba(47, 66, 53, 0.18);
+  --shadow-card: 0 10px 30px -18px rgba(47, 66, 53, 0.16);
+
+  --section-pad: 96px;
+}
+
+@media (max-width: 720px) {
+  :root { --section-pad: 64px; }
+}
+
+/* ===========================================================
+   RESET
+   =========================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+a { color: inherit; text-decoration: none; }
+
+ul { list-style: none; }
+
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--moss);
+  line-height: 1.15;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
+
+/* ===========================================================
+   UTILITY
+   =========================================================== */
+.eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-bottom: 14px;
+}
+
+.section-head {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 56px;
+}
+
+.section-head h2 {
+  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 26px;
+  border-radius: 999px;
+  transition: background 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+  white-space: nowrap;
+}
+
+.btn--lg { padding: 16px 32px; font-size: 1rem; }
+
+.btn--cta {
+  background: var(--cta);
+  color: var(--white);
+  box-shadow: 0 12px 24px -12px rgba(86, 112, 93, 0.55);
+}
+.btn--cta:hover { background: var(--cta-hover); transform: translateY(-2px); }
+
+.btn--cta-inverse {
+  background: var(--white);
+  color: var(--moss);
+}
+.btn--cta-inverse:hover { background: var(--cream); transform: translateY(-2px); }
+
+.btn--ghost {
+  background: transparent;
+  color: var(--moss);
+  border: 1.5px solid var(--sage);
+}
+.btn--ghost:hover { background: var(--sage-tint); }
+
+.icon-wpp { width: 18px; height: 18px; flex-shrink: 0; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+/* ===========================================================
+   HEADER
+   =========================================================== */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.header.is-scrolled {
+  border-color: rgba(58, 58, 58, 0.08);
+  box-shadow: 0 4px 24px -16px rgba(47, 66, 53, 0.2);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 78px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  color: var(--moss);
+  margin-right: auto;
+}
+.logo__mark { width: 28px; height: 28px; color: var(--sage); }
+.logo--light { color: var(--cream); }
+.logo--light .logo__mark { color: var(--cream); }
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.nav a {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text);
+  position: relative;
+  padding: 4px 0;
+}
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 0; height: 2px;
+  background: var(--sage);
+  transition: width 0.25s ease;
+}
+.nav a:hover::after { width: 100%; }
+
+.header__cta { margin-left: 4px; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 32px;
+  height: 32px;
+}
+.nav-toggle span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--moss);
+  border-radius: 2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.is-open span:nth-child(2) { opacity: 0; }
+.nav-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 920px) {
+  .nav {
+    position: fixed;
+    top: 78px; left: 0; right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    background: var(--white);
+    padding: 8px 24px 18px;
+    transform: translateY(-12px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    box-shadow: 0 16px 24px -18px rgba(47,66,53,0.25);
+  }
+  .nav.is-open {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .nav a { width: 100%; padding: 12px 0; border-bottom: 1px solid rgba(58,58,58,0.06); }
+  .header__cta { display: none; }
+  .nav-toggle { display: flex; }
+}
+
+/* ===========================================================
+   HERO
+   =========================================================== */
+.hero {
+  position: relative;
+  padding: 150px 0 0;
+  background: linear-gradient(180deg, var(--cream) 0%, var(--white) 100%);
+  overflow: hidden;
+}
+
+.hero__inner {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 56px;
+  align-items: center;
+  padding-bottom: 90px;
+}
+
+.hero__title {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  margin-bottom: 22px;
+}
+
+.hero__subtitle {
+  font-size: 1.08rem;
+  color: var(--text);
+  max-width: 480px;
+  margin-bottom: 34px;
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 16px; }
+
+.hero__visual { position: relative; display: flex; justify-content: center; }
+.hero__blob {
+  position: absolute;
+  width: 420px; height: 420px;
+  background: radial-gradient(circle at 30% 30%, var(--sage-tint), transparent 70%);
+  border-radius: 50%;
+  filter: blur(2px);
+  z-index: 0;
+}
+.hero__illustration { position: relative; z-index: 1; width: 100%; max-width: 380px; }
+
+.hero__divider { line-height: 0; }
+.hero__divider svg { width: 100%; height: 60px; display: block; }
+
+@media (max-width: 920px) {
+  .hero { padding-top: 110px; }
+  .hero__inner { grid-template-columns: 1fr; gap: 40px; padding-bottom: 60px; }
+  .hero__visual { order: -1; }
+  .hero__blob { width: 280px; height: 280px; }
+  .hero__subtitle { max-width: none; }
+}
+
+/* ===========================================================
+   SOBRE
+   =========================================================== */
+.about { background: var(--cream); padding: var(--section-pad) 0; }
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.about__content h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 18px; }
+.about__content p { max-width: 520px; margin-bottom: 36px; color: var(--text); }
+
+.stats { display: flex; gap: 36px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; }
+.stat__number {
+  font-family: var(--font-display);
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--moss);
+}
+.stat__label {
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: 0.85;
+}
+
+@media (max-width: 920px) {
+  .about__inner { grid-template-columns: 1fr; gap: 36px; }
+  .about__visual { order: -1; max-width: 420px; margin: 0 auto; }
+}
+
+/* ===========================================================
+   SERVIÇOS
+   =========================================================== */
+.services { padding: var(--section-pad) 0; background: var(--white); }
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid rgba(58,58,58,0.06);
+  border-radius: var(--radius-md);
+  padding: 34px 28px;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+
+.card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px; height: 50px;
+  border-radius: 14px;
+  background: var(--sage-tint);
+  color: var(--moss);
+  margin-bottom: 20px;
+}
+.card__icon svg { width: 24px; height: 24px; }
+
+.card h3 { font-size: 1.25rem; margin-bottom: 10px; }
+.card p { font-size: 0.95rem; color: var(--text); margin-bottom: 18px; }
+.card__link { font-weight: 700; font-size: 0.9rem; color: var(--cta); }
+.card__link:hover { color: var(--cta-hover); }
+
+@media (max-width: 920px) {
+  .services__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .services__grid { grid-template-columns: 1fr; }
+}
+
+/* ===========================================================
+   DIFERENCIAIS
+   =========================================================== */
+.diferenciais { background: var(--sage-tint); padding: var(--section-pad) 0; }
+
+.diferenciais__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.dif {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  box-shadow: var(--shadow-card);
+}
+
+.dif__icon {
+  flex-shrink: 0;
+  width: 42px; height: 42px;
+  border-radius: 12px;
+  background: var(--sage-tint);
+  color: var(--moss);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dif__icon svg { width: 22px; height: 22px; }
+.dif h3 { font-size: 1.05rem; margin-bottom: 4px; }
+.dif p { font-size: 0.88rem; color: var(--text); opacity: 0.9; }
+
+@media (max-width: 920px) {
+  .diferenciais__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 640px) {
+  .diferenciais__grid { grid-template-columns: 1fr; }
+}
+
+/* ===========================================================
+   COMO FUNCIONA — TIMELINE
+   =========================================================== */
+.how { padding: var(--section-pad) 0; background: var(--white); }
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 6%;
+  right: 6%;
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--sage) 0 8px, transparent 8px 16px);
+  opacity: 0.5;
+}
+
+.timeline__step { position: relative; text-align: left; }
+.timeline__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--moss);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+.timeline__step h3 { font-size: 1.1rem; margin-bottom: 6px; }
+.timeline__step p { font-size: 0.9rem; color: var(--text); opacity: 0.9; }
+
+@media (max-width: 920px) {
+  .timeline { grid-template-columns: 1fr 1fr; gap: 36px 28px; }
+  .timeline::before { display: none; }
+}
+@media (max-width: 560px) {
+  .timeline { grid-template-columns: 1fr; }
+}
+
+/* ===========================================================
+   DEPOIMENTOS
+   =========================================================== */
+.testimonials { background: var(--cream); padding: var(--section-pad) 0; }
+
+.testimonial-slider { overflow: hidden; position: relative; }
+
+.testimonial-track {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.testimonial {
+  flex: 0 0 100%;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 44px 48px;
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.testimonial__avatar {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: var(--sage-tint);
+  color: var(--moss);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  margin: 0 auto 14px;
+}
+
+.stars { color: var(--sage); font-size: 0.95rem; margin-bottom: 16px; letter-spacing: 2px; }
+
+.testimonial blockquote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--moss);
+  margin-bottom: 18px;
+  line-height: 1.45;
+}
+
+.testimonial figcaption { font-size: 0.85rem; color: var(--text); opacity: 0.8; font-weight: 600; }
+
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 32px;
+}
+.testimonial-dots button {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: rgba(79,107,88,0.25);
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+.testimonial-dots button.is-active {
+  background: var(--moss);
+  transform: scale(1.2);
+}
+
+@media (max-width: 640px) {
+  .testimonial { padding: 32px 24px; }
+  .testimonial blockquote { font-size: 1.1rem; }
+}
+
+/* ===========================================================
+   CTA PRINCIPAL
+   =========================================================== */
+.cta-main { background: var(--moss); padding: 90px 0; }
+
+.cta-main__inner { text-align: center; max-width: 600px; margin: 0 auto; }
+.cta-main__inner h2 { color: var(--white); font-size: clamp(1.9rem, 3.2vw, 2.5rem); margin-bottom: 14px; }
+.cta-main__inner p { color: rgba(255,255,255,0.85); margin-bottom: 32px; font-size: 1.05rem; }
+
+/* ===========================================================
+   FAQ
+   =========================================================== */
+.faq { padding: var(--section-pad) 0; background: var(--white); }
+
+.accordion { max-width: 720px; margin: 0 auto; }
+
+.accordion__item {
+  border-bottom: 1px solid rgba(58,58,58,0.1);
+}
+
+.accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 4px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--moss);
+  text-align: left;
+}
+
+.accordion__icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px; height: 20px;
+}
+.accordion__icon::before, .accordion__icon::after {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  background: var(--sage);
+  transition: transform 0.3s ease;
+}
+.accordion__icon::before { width: 16px; height: 2px; transform: translate(-50%, -50%); }
+.accordion__icon::after { width: 2px; height: 16px; transform: translate(-50%, -50%); }
+
+.accordion__item.is-open .accordion__icon::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
+
+.accordion__panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.accordion__panel p { padding: 0 4px 22px; color: var(--text); font-size: 0.96rem; max-width: 640px; }
+
+/* ===========================================================
+   RODAPÉ
+   =========================================================== */
+.footer { background: var(--footer-bg); color: rgba(248,243,235,0.85); }
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 48px;
+  padding: 64px 0 40px;
+}
+
+.footer__brand p { margin-top: 14px; font-size: 0.9rem; opacity: 0.75; max-width: 260px; }
+
+.footer__col h4 {
+  color: var(--cream);
+  font-size: 1rem;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.footer__col p, .footer__col a {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+  opacity: 0.85;
+}
+.footer__col a:hover { opacity: 1; text-decoration: underline; }
+
+.footer__bottom {
+  border-top: 1px solid rgba(248,243,235,0.12);
+  padding: 20px 0;
+}
+.footer__bottom p { font-size: 0.8rem; opacity: 0.65; text-align: center; }
+
+@media (max-width: 720px) {
+  .footer__inner { grid-template-columns: 1fr; gap: 32px; padding: 48px 0 32px; }
+}
+
+/* ===========================================================
+   WHATSAPP FLUTUANTE (desktop)
+   =========================================================== */
+.wpp-float {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  background: var(--cta);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 28px -10px rgba(86,112,93,0.55);
+  z-index: 90;
+  transition: transform 0.25s ease, background 0.25s ease;
+  animation: pulse-wpp 2.6s ease-in-out infinite;
+}
+.wpp-float svg { width: 28px; height: 28px; }
+.wpp-float:hover { background: var(--cta-hover); transform: scale(1.08); }
+
+@keyframes pulse-wpp {
+  0%, 100% { box-shadow: 0 14px 28px -10px rgba(86,112,93,0.55), 0 0 0 0 rgba(86,112,93,0.4); }
+  50% { box-shadow: 0 14px 28px -10px rgba(86,112,93,0.55), 0 0 0 10px rgba(86,112,93,0); }
+}
+
+/* ===========================================================
+   WHATSAPP BARRA INFERIOR (mobile)
+   =========================================================== */
+.wpp-bottombar {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .wpp-float { display: none; }
+
+  .wpp-bottombar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    z-index: 95;
+    background: var(--cta);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 16px 0;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+    box-shadow: 0 -8px 24px -10px rgba(47,66,53,0.3);
+  }
+  .wpp-bottombar svg { width: 20px; height: 20px; }
+
+  /* compensar espaço da barra fixa no final da página */
+  .footer__bottom { padding-bottom: 86px; }
+}
+
+@media (min-width: 721px) {
+  .wpp-bottombar { display: none !important; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#inicio" class="logo">
+      <span class="logo__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M16 4C16 4 6 11 6 19C6 24.5228 10.4772 29 16 29C21.5228 29 26 24.5228 26 19C26 11 16 4 16 4Z" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M16 29V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="logo__text">Casa Vida</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#inicio">Início</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn btn--cta header__cta">
+      <svg class="icon-wpp" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.48 3.55 1.38 5.08L2 22l5.2-1.48a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7-1.88-1.88-4.37-2.85-7.02-2.85zm5.8 13.97c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.33.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.17.29.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.13.66-.05.18-.18.74-.86.94-1.16.2-.3.4-.24.66-.14.27.1 1.7.8 2 .95.3.14.5.21.57.33.07.13.07.74-.17 1.42z"/></svg>
+      WhatsApp
+    </a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="inicio">
+  <div class="container hero__inner">
+    <div class="hero__content reveal">
+      <span class="eyebrow">Saúde mental e física, em um só lugar</span>
+      <h1 class="hero__title">Sua saúde física e emocional merece atenção, cuidado e acompanhamento profissional.</h1>
+      <p class="hero__subtitle">Atendimento humanizado em Silvânia - GO, presencial e online. Um espaço seguro para você cuidar de si com quem entende de verdade.</p>
+      <div class="hero__actions">
+        <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn btn--cta btn--lg">
+          <svg class="icon-wpp" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.48 3.55 1.38 5.08L2 22l5.2-1.48a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7-1.88-1.88-4.37-2.85-7.02-2.85zm5.8 13.97c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.33.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.17.29.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.13.66-.05.18-.18.74-.86.94-1.16.2-.3.4-.24.66-.14.27.1 1.7.8 2 .95.3.14.5.21.57.33.07.13.07.74-.17 1.42z"/></svg>
+          Agendar pelo WhatsApp
+        </a>
+        <a href="#servicos" class="btn btn--ghost btn--lg">Conhecer serviços</a>
+      </div>
+    </div>
+
+    <div class="hero__visual reveal" aria-hidden="true">
+      <div class="hero__blob"></div>
+      <svg class="hero__illustration" viewBox="0 0 420 460" fill="none">
+        <ellipse cx="210" cy="430" rx="150" ry="18" fill="#4F6B58" opacity="0.08"/>
+        <!-- duas figuras conversando, estilo ilustrativo simples -->
+        <g>
+          <circle cx="150" cy="160" r="46" fill="#F8F3EB"/>
+          <path d="M104 230C104 195 124 178 150 178C176 178 196 195 196 230V300H104V230Z" fill="#6E8F74"/>
+          <path d="M150 178C160 178 168 184 168 196C168 206 160 212 150 212C140 212 132 206 132 196C132 184 140 178 150 178Z" fill="#3A3A3A" opacity="0.06"/>
+        </g>
+        <g>
+          <circle cx="280" cy="190" r="40" fill="#F8F3EB"/>
+          <path d="M240 250C240 220 258 205 280 205C302 205 320 220 320 250V310H240V250Z" fill="#4F6B58"/>
+        </g>
+        <path d="M205 220C215 230 225 230 235 222" stroke="#3A3A3A" stroke-width="2" stroke-linecap="round" opacity="0.25"/>
+        <circle cx="60" cy="80" r="6" fill="#6E8F74" opacity="0.35"/>
+        <circle cx="370" cy="120" r="9" fill="#6E8F74" opacity="0.25"/>
+        <circle cx="350" cy="340" r="5" fill="#56705D" opacity="0.3"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hero__divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0,40 C360,90 1080,-10 1440,40 L1440,80 L0,80 Z" fill="#F8F3EB"/></svg>
+  </div>
+</section>
+
+<!-- ============ SOBRE ============ -->
+<section class="about" id="sobre">
+  <div class="container about__inner">
+    <div class="about__visual reveal">
+      <svg viewBox="0 0 460 380" fill="none" class="about__illustration">
+        <rect x="10" y="10" width="440" height="360" rx="24" fill="#FFFFFF"/>
+        <rect x="40" y="50" width="180" height="120" rx="14" fill="#EDF4EE"/>
+        <rect x="240" y="50" width="180" height="80" rx="14" fill="#6E8F74" opacity="0.85"/>
+        <rect x="40" y="190" width="380" height="150" rx="14" fill="#F8F3EB"/>
+        <circle cx="130" cy="110" r="28" fill="#4F6B58" opacity="0.9"/>
+        <path d="M75 150C75 130 100 120 130 120C160 120 185 130 185 150" stroke="#4F6B58" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
+        <circle cx="330" cy="90" r="3" fill="#FFFFFF"/>
+        <circle cx="345" cy="90" r="3" fill="#FFFFFF"/>
+        <circle cx="360" cy="90" r="3" fill="#FFFFFF"/>
+        <path d="M70 260L130 220L190 270L250 230L310 280L390 230" stroke="#6E8F74" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="about__content reveal">
+      <span class="eyebrow">Sobre nós</span>
+      <h2>Um espaço pensado para o seu bem-estar, do início ao fim</h2>
+      <p>A Casa Vida nasceu para oferecer um cuidado completo, que une saúde mental e física em um ambiente acolhedor. Nossa equipe especializada acompanha cada pessoa de forma individualizada, presencialmente em Silvânia - GO ou online, onde quer que você esteja.</p>
+
+      <div class="stats">
+        <div class="stat">
+          <span class="stat__number">+500</span>
+          <span class="stat__label">pacientes atendidos</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number">100%</span>
+          <span class="stat__label">presencial e online</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number">Silvânia</span>
+          <span class="stat__label">GO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVIÇOS ============ -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Serviços</span>
+      <h2>Cuidado completo para cada etapa da sua jornada</h2>
+    </div>
+
+    <div class="services__grid">
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21C12 21 4 15.5 4 9.5C4 6.46 6.46 4 9.5 4C10.93 4 12 4.7 12 4.7C12 4.7 13.07 4 14.5 4C17.54 4 20 6.46 20 9.5C20 15.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>Psicoterapia individual</h3>
+        <p>Acompanhamento contínuo para ansiedade, autoconhecimento e equilíbrio emocional.</p>
+        <a href="#contato" class="card__link">Saiba mais →</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="9" cy="7" r="3.2" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="8" r="2.4" stroke="currentColor" stroke-width="1.6"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6" stroke="currentColor" stroke-width="1.6"/><path d="M15 13.2c2.2.4 4 2.3 4 4.8" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>Terapia de casal</h3>
+        <p>Espaço seguro para fortalecer a comunicação e reconstruir a conexão entre vocês.</p>
+        <a href="#contato" class="card__link">Saiba mais →</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>Acompanhamento psiquiátrico</h3>
+        <p>Avaliação e manejo clínico integrado ao cuidado terapêutico, com escuta atenta.</p>
+        <a href="#contato" class="card__link">Saiba mais →</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M6 9V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="9" width="18" height="11" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M9 14h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Fisioterapia</h3>
+        <p>Tratamento físico individualizado para dor, postura, recuperação e mobilidade.</p>
+        <a href="#contato" class="card__link">Saiba mais →</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 2C8 6 6 9.5 6 13a6 6 0 0 0 12 0c0-3.5-2-7-6-11Z" stroke="currentColor" stroke-width="1.6"/><path d="M9.5 14.5c0 1.4 1.1 2.5 2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Bem-estar e autocuidado</h3>
+        <p>Práticas e orientações para uma rotina mais equilibrada e consciente do corpo.</p>
+        <a href="#contato" class="card__link">Saiba mais →</a>
+      </article>
+
+      <article class="card reveal">
+        <span class="card__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/><path d="M8 2v4M16 2v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Avaliação inicial</h3>
+        <p>Primeira escuta para entender sua necessidade e indicar o melhor caminho de cuidado.</p>
+        <a href="#contato" class="card__link">Saiba mais →</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIFERENCIAIS ============ -->
+<section class="diferenciais" id="diferenciais">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Diferenciais</span>
+      <h2>Por que escolher a Casa Vida</h2>
+    </div>
+
+    <div class="diferenciais__grid">
+      <div class="dif reveal">
+        <span class="dif__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s-7-4.35-9.5-9C1 8 3 4.5 7 4.5c2.2 0 3.6 1.3 5 3 1.4-1.7 2.8-3 5-3 4 0 6 3.5 4.5 7.5C19 16.65 12 21 12 21Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>Atendimento humanizado</h3>
+        <p>Cada pessoa é ouvida com respeito, atenção e sem julgamentos.</p>
+      </div>
+
+      <div class="dif reveal">
+        <span class="dif__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 14c2.5 0 4-1.6 4-4s-1.5-4-4-4-4 1.6-4 4 1.5 4 4 4Z" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c0-3 3-5 7-5s7 2 7 5" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>Equipe especializada</h3>
+        <p>Profissionais qualificados e em constante atualização técnica.</p>
+      </div>
+
+      <div class="dif reveal">
+        <span class="dif__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M3 12C3 7 7 3 12 3s9 4 9 9-4 9-9 9c-2 0-3.8-.6-5.3-1.7" stroke="currentColor" stroke-width="1.6"/><path d="M3 21l1.8-4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Ambiente acolhedor</h3>
+        <p>Um espaço pensado para você se sentir seguro e à vontade.</p>
+      </div>
+
+      <div class="dif reveal">
+        <span class="dif__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="13.5" r="1.2" fill="currentColor"/><circle cx="12" cy="13.5" r="1.2" fill="currentColor"/></svg>
+        </span>
+        <h3>Presencial e online</h3>
+        <p>Atendimento no consultório em Silvânia ou de onde estiver, por videochamada.</p>
+      </div>
+
+      <div class="dif reveal">
+        <span class="dif__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M5 8h14M5 16h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <h3>Acompanhamento individualizado</h3>
+        <p>Cuidado adaptado à sua história, ao seu ritmo e às suas necessidades.</p>
+      </div>
+
+      <div class="dif reveal">
+        <span class="dif__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.48 3.55 1.38 5.08L2 22l5.2-1.48a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7-1.88-1.88-4.37-2.85-7.02-2.85Z" stroke="currentColor" stroke-width="1.6"/></svg>
+        </span>
+        <h3>Facilidade de agendamento</h3>
+        <p>Marque sua consulta rapidamente, direto pelo WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section class="how" id="como-funciona">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Do primeiro contato ao seu primeiro atendimento</h2>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="timeline__step">
+        <span class="timeline__num">01</span>
+        <h3>Contato</h3>
+        <p>Você nos chama pelo WhatsApp e conta um pouco do que procura.</p>
+      </div>
+      <div class="timeline__step">
+        <span class="timeline__num">02</span>
+        <h3>Orientação</h3>
+        <p>Indicamos o profissional e o tipo de atendimento mais adequado para você.</p>
+      </div>
+      <div class="timeline__step">
+        <span class="timeline__num">03</span>
+        <h3>Agendamento</h3>
+        <p>Escolhemos juntos o melhor dia e horário, presencial ou online.</p>
+      </div>
+      <div class="timeline__step">
+        <span class="timeline__num">04</span>
+        <h3>Atendimento</h3>
+        <p>Você é recebido com cuidado, atenção e total confidencialidade.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="testimonials" id="depoimentos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Depoimentos</span>
+      <h2>Quem passou por aqui, recomenda</h2>
+    </div>
+
+    <div class="testimonial-slider reveal" id="testimonialSlider">
+      <div class="testimonial-track" id="testimonialTrack">
+        <figure class="testimonial">
+          <div class="testimonial__avatar" aria-hidden="true">MA</div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <blockquote>Me senti acolhida desde a primeira consulta. O atendimento é cuidadoso e profissional, sem pressa.</blockquote>
+          <figcaption>Mariana A. — paciente desde 2024</figcaption>
+        </figure>
+
+        <figure class="testimonial">
+          <div class="testimonial__avatar" aria-hidden="true">JR</div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <blockquote>O atendimento online facilitou muito minha rotina, e a qualidade é a mesma do presencial.</blockquote>
+          <figcaption>João R. — paciente desde 2023</figcaption>
+        </figure>
+
+        <figure class="testimonial">
+          <div class="testimonial__avatar" aria-hidden="true">CL</div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <blockquote>A fisioterapia me ajudou a recuperar movimentos que eu já não esperava ter de volta. Equipe excelente.</blockquote>
+          <figcaption>Carla L. — paciente desde 2024</figcaption>
+        </figure>
+
+        <figure class="testimonial">
+          <div class="testimonial__avatar" aria-hidden="true">PS</div>
+          <div class="stars" aria-hidden="true">★★★★★</div>
+          <blockquote>Lugar tranquilo, equipe atenciosa e agendamento super fácil pelo WhatsApp. Recomendo de olhos fechados.</blockquote>
+          <figcaption>Pedro S. — paciente desde 2025</figcaption>
+        </figure>
+      </div>
+
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA PRINCIPAL ============ -->
+<section class="cta-main">
+  <div class="container cta-main__inner reveal">
+    <h2>Pronto para dar o primeiro passo?</h2>
+    <p>Fale com a gente agora e agende seu atendimento com quem cuida de verdade.</p>
+    <a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="btn btn--cta-inverse btn--lg">
+      <svg class="icon-wpp" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.48 3.55 1.38 5.08L2 22l5.2-1.48a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7-1.88-1.88-4.37-2.85-7.02-2.85zm5.8 13.97c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.33.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.17.29.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.13.66-.05.18-.18.74-.86.94-1.16.2-.3.4-.24.66-.14.27.1 1.7.8 2 .95.3.14.5.21.57.33.07.13.07.74-.17 1.42z"/></svg>
+      Agendar pelo WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Perguntas frequentes</h2>
+    </div>
+
+    <div class="accordion reveal" id="accordion">
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          Como funciona o atendimento online?
+          <span class="accordion__icon" aria-hidden="true"></span>
+        </button>
+        <div class="accordion__panel">
+          <p>O atendimento online acontece por videochamada, com a mesma qualidade e confidencialidade do presencial. Você só precisa de um celular, tablet ou computador com internet.</p>
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          Preciso de indicação médica para agendar?
+          <span class="accordion__icon" aria-hidden="true"></span>
+        </button>
+        <div class="accordion__panel">
+          <p>Não. Você pode agendar diretamente pelo WhatsApp, e nossa equipe te orienta sobre qual profissional ou serviço é mais adequado para o seu momento.</p>
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          Onde fica a Casa Vida?
+          <span class="accordion__icon" aria-hidden="true"></span>
+        </button>
+        <div class="accordion__panel">
+          <p>Estamos localizados em Silvânia - GO, com atendimento presencial no consultório e atendimento online para todo o Brasil.</p>
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          As consultas são sigilosas?
+          <span class="accordion__icon" aria-hidden="true"></span>
+        </button>
+        <div class="accordion__panel">
+          <p>Sim. Sigilo e ética profissional são princípios fundamentais em todos os nossos atendimentos, presenciais ou online.</p>
+        </div>
+      </div>
+
+      <div class="accordion__item">
+        <button class="accordion__trigger" aria-expanded="false">
+          Como faço para agendar minha primeira consulta?
+          <span class="accordion__icon" aria-hidden="true"></span>
+        </button>
+        <div class="accordion__panel">
+          <p>Basta clicar no botão do WhatsApp em qualquer parte do site. Nossa equipe vai te orientar sobre os próximos passos rapidamente.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RODAPÉ ============ -->
+<footer class="footer" id="contato">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#inicio" class="logo logo--light">
+        <span class="logo__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4C16 4 6 11 6 19C6 24.5228 10.4772 29 16 29C21.5228 29 26 24.5228 26 19C26 11 16 4 16 4Z" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M16 29V14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="logo__text">Casa Vida</span>
+      </a>
+      <p>Cuidado humanizado para mente e corpo.</p>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contato</h4>
+      <p>Silvânia - GO</p>
+      <p>Atendimento presencial e online</p>
+      <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+    </div>
+
+    <div class="footer__col">
+      <h4>Horário de funcionamento</h4>
+      <p>Segunda a sexta: 8h às 18h</p>
+      <p>Sábado: 8h às 12h</p>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <div class="container">
+      <p>© <span id="year"></span> Casa Vida. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ WHATSAPP FIXO ============ -->
+<a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="wpp-float" id="wppFloat" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.48 3.55 1.38 5.08L2 22l5.2-1.48a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7-1.88-1.88-4.37-2.85-7.02-2.85zm5.8 13.97c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.33.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.17.29.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.13.66-.05.18-.18.74-.86.94-1.16.2-.3.4-.24.66-.14.27.1 1.7.8 2 .95.3.14.5.21.57.33.07.13.07.74-.17 1.42z"/></svg>
+</a>
+
+<!-- ============ MOBILE BOTTOM BAR ============ -->
+<a href="https://wa.me/5500000000000" target="_blank" rel="noopener" class="wpp-bottombar">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.79.48 3.55 1.38 5.08L2 22l5.2-1.48a9.9 9.9 0 0 0 4.84 1.24h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.13-2.9-7-1.88-1.88-4.37-2.85-7.02-2.85zm5.8 13.97c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.83-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.18-1.57-1.18-3 0-1.42.74-2.12 1-2.41.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.41-.07.64.49.24.58.81 2 .88 2.15.07.15.12.33.02.52-.1.19-.15.31-.3.48-.15.17-.31.38-.45.51-.15.14-.3.3-.13.59.17.29.77 1.27 1.65 2.06 1.14 1.01 2.1 1.33 2.4 1.48.3.15.48.13.66-.05.18-.18.74-.86.94-1.16.2-.3.4-.24.66-.14.27.1 1.7.8 2 .95.3.14.5.21.57.33.07.13.07.74-.17 1.42z"/></svg>
+  Agendar pelo WhatsApp
+</a>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+  /* ===== Ano dinâmico no rodapé ===== */
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ===== Header: sombra ao rolar ===== */
+  const header = document.getElementById('header');
+  const onScroll = () => {
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* ===== Menu mobile ===== */
+  const navToggle = document.getElementById('navToggle');
+  const nav = document.getElementById('nav');
+
+  function closeNav() {
+    nav.classList.remove('is-open');
+    navToggle.classList.remove('is-open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  navToggle.addEventListener('click', () => {
+    const isOpen = nav.classList.toggle('is-open');
+    navToggle.classList.toggle('is-open', isOpen);
+    navToggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  nav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', closeNav);
+  });
+
+  /* ===== Reveal on scroll ===== */
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('is-visible'));
+  }
+
+  /* ===== Accordion FAQ ===== */
+  const accordionItems = document.querySelectorAll('.accordion__item');
+
+  accordionItems.forEach(item => {
+    const trigger = item.querySelector('.accordion__trigger');
+    const panel = item.querySelector('.accordion__panel');
+
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+
+      // fecha todos os outros
+      accordionItems.forEach(other => {
+        if (other !== item) {
+          other.classList.remove('is-open');
+          other.querySelector('.accordion__trigger').setAttribute('aria-expanded', 'false');
+          other.querySelector('.accordion__panel').style.maxHeight = null;
+        }
+      });
+
+      if (isOpen) {
+        item.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        panel.style.maxHeight = null;
+      } else {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ===== Slider de depoimentos ===== */
+  const track = document.getElementById('testimonialTrack');
+  const dotsWrap = document.getElementById('testimonialDots');
+
+  if (track && dotsWrap) {
+    const slides = Array.from(track.children);
+    let current = 0;
+    let autoTimer;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('button');
+      dot.setAttribute('aria-label', `Ver depoimento ${i + 1}`);
+      if (i === 0) dot.classList.add('is-active');
+      dot.addEventListener('click', () => goTo(i, true));
+      dotsWrap.appendChild(dot);
+    });
+
+    const dots = Array.from(dotsWrap.children);
+
+    function goTo(index, userTriggered) {
+      current = (index + slides.length) % slides.length;
+      track.style.transform = `translateX(-${current * 100}%)`;
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+      if (userTriggered) restartAuto();
+    }
+
+    function next() { goTo(current + 1); }
+
+    function restartAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(next, 6000);
+    }
+
+    restartAuto();
+
+    // pausa no hover/touch
+    track.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    track.addEventListener('mouseleave', restartAuto);
+  }
+
+});
+
+</script>
+</body>
+</html>
